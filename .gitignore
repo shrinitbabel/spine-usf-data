@@ -49,3 +49,6 @@ colg078378.wt2 (1).pdf
 
 # exploration environment for heavy AutoML / synthetic-data libraries
 .venv_explore/
+
+# temp files written by OpenFE during experiments
+openfe_tmp_data*.feather

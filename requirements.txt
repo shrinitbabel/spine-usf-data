@@ -1,10 +1,18 @@
-fastapi
-uvicorn
-numpy<2
-pandas
-scikit-survival
-scikit-learn
-lifelines
+fastapi==0.136.1
+uvicorn==0.46.0
+# Pinned to the exact versions the model bundles (models/*.pkl) were trained and pickled with.
+# Unpinned pandas/scikit-learn let Render resolve newer releases that pull in pyarrow>=2x,
+# which requires NumPy 2 and crashed the app on import.
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.7.2
+scikit-survival==0.26.0
+lifelines==0.30.3
+joblib==1.5.3
+# pycox -> feather-format -> pyarrow (unpinned). pyarrow>=26 requires NumPy 2 and breaks the
+# NumPy 1.26 stack; 24.0.0 is the version verified to work with numpy 1.26.4.
+pyarrow==24.0.0
 # DeepSurv stack — torch CPU build keeps the image lean (~200 MB vs 2+ GB
 # for the CUDA wheel). Render's free tier has no GPU anyway.
 --extra-index-url https://download.pytorch.org/whl/cpu
