@@ -504,9 +504,9 @@ def predict_asd_ensemble(inp: PatientInput):
 # ----------------------------------------------------------------------
 
 def _pretty_feature(name: str) -> str:
-    if name == "pca_num_1": return "Post-op alignment composite"
+    if name == "pca_num_1": return "Sagittal mismatch composite"
     if name == "pca_num_2": return "Operative burden composite"
-    if name == "pca_num_3": return "Sagittal mismatch composite"
+    if name == "pca_num_3": return "Post-op alignment composite"
     if name == "(1 = PI>50)": return "Pelvic incidence > 50°"
     if name == "Anterior + Posterior Apporoach": return "Anterior + posterior approach"
     if name == "prior back surgeries? (y=1)": return "Prior back surgery"

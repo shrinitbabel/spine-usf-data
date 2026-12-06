@@ -1,0 +1,6 @@
+{
+  "RSF_ext_notext_raw": 0.5850409836065574,
+  "RSF + skrub GapEncoder(10) text features": 0.5982203009207276,
+  "RSF + skrub MinHashEncoder(20) text features": 0.5921569728273074,
+  "RSF + CatBoost target-encoded text (24-mo label)": 0.5716932405120144
+}

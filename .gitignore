@@ -38,3 +38,14 @@ experiments/shap_summary_publication.py
 experiments/survshap_publication.py
 experiments/survshap_rank_shift.py
 experiments/_neuro_paths.py
+
+# Manuscript drafts & submission materials (kept on disk, not tracked)
+ASD_v7_FINAL.docx
+submission/
+*.docx
+~$*
+colg078378.wt2 (1).pdf
+*.wt2*.pdf
+
+# exploration environment for heavy AutoML / synthetic-data libraries
+.venv_explore/

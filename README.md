@@ -1,8 +1,10 @@
 # spine-usf-data
 
-ML pipeline and FastAPI backend for predicting Adjacent Segment Disease (ASD) after lateral lumbar interbody fusion. Single-institution USF cohort (n = 546, 122 ASD events, 22.3%).
+ML pipeline and FastAPI backend for predicting radiographic Adjacent Segment Degeneration (ASD) after lateral lumbar interbody fusion. Single-institution USF registry: 546 consecutive patients, 122 ASD events (22.3%), no exclusions.
 
-The deployed app is a Random Survival Forest (RSF) over a clinically-curated 48-source-variable feature set (419 columns after one-hot encoding of free-text surgery descriptions, then 13 continuous numerics PCA-reduced to 3 components → 61 final inputs). Honest 10-fold CV: **C = 0.614 ± 0.076**, time-dependent AUC peak at 24 months = 0.620, ECE @ 12 months = 0.057.
+The deployed app is a Random Survival Forest (RSF) over a 47-source-variable perioperative feature set (post-op SVA removed: recorded in 17 patients). Final pipeline (v3, `experiments/run_v3_pipeline.py`): multiple imputation by chained equations (m = 5) fit inside each training fold, one-hot free-text surgery descriptions, 12 continuous numerics PCA-reduced to 3 components. Honest 10-fold CV, pooled out-of-fold: **C = 0.600 (95% bootstrap CI 0.536-0.662)**, time-dependent AUC 0.613 at 12 months and 0.617 at 24 months, ECE @ 12 months = 0.059. Fifteen survival learners were benchmarked (`experiments/v3_benchmark.json`); clinical-utility metrics are in `experiments/clinical_metrics_v3.json`.
+
+Exploratory analyses that were NOT adopted are archived locally (gitignored): `archive/v1_546/` (original zero-fill pipeline) and `archive/v2_538/` (538-patient median-imputation reanalysis).
 
 ## Deployed app
 
@@ -41,7 +43,8 @@ Health check: `GET http://localhost:10000/healthz` → `{"status":"ok", ...}`
 ├── uncleaned_data.csv              # Excel-extracted raw CSV
 ├── data cleaning.ipynb             # Raw → cleaned_data.csv (numeric coercion,
 │                                   #   dx flag extraction, level encoding, etc.)
-├── cleaned_data.csv                # Modeling-ready dataset (546 × 116)
+├── cleaned_data.csv                # Modeling-ready ANALYTIC cohort (538 × 116) written by run_v2_pipeline.py
+├── cleaned_data_registry_546.csv   # Full registry before exclusions (input to pipeline_v2.load_registry)
 ├── train_deepsurv.py               # Standalone DeepSurv trainer
 │
 ├── models/
@@ -49,6 +52,12 @@ Health check: `GET http://localhost:10000/healthz` → `{"status":"ok", ...}`
 │   └── deepsurv_bundle.pkl         # Deployed DeepSurv (Cox-PH NN via pycox)
 │
 ├── experiments/                    # Training, CV, calibration, explainability
+│   ├── pipeline_v2.py              # v2 cohort exclusions + within-fold preprocessing (single source of truth)
+│   ├── models_v2.py                # Uniform wrappers for 15 survival learners (sksurv, xgboost, pycox)
+│   ├── run_v2_pipeline.py          # Regenerates ALL result files + both bundles + SHAP cache (v2)
+│   ├── figures_v2.py               # fig13 (all learners) and fig07 (AUC with bootstrap CI)
+│   ├── flow_diagram_v2.py          # Supplemental Figure 1 participant flow
+│   ├── sensitivity_reviewer_response.py  # v1 reviewer-response sensitivity analyses (superseded by v2_sensitivity.json)
 │   ├── fix_levels_and_retrain.py   # Re-derive level columns from uncleaned_data
 │   │                               #   and retrain the deployed bundles
 │   ├── honest_cv.py                # Honest 10-fold stratified CV across 5 base models
@@ -85,14 +94,16 @@ Health check: `GET http://localhost:10000/healthz` → `{"status":"ok", ...}`
 # 2. Raw → modeling-ready dataset
 jupyter nbconvert --to notebook --execute "data cleaning.ipynb"
 
-# 3. Patch level columns (recovers T12-L1 … L5-S1 from uncleaned_data.csv,
-#    which the cleaning step had collapsed to zero) and retrain the deployed bundles
-python experiments/fix_levels_and_retrain.py
+# 3. (v1 only) experiments/fix_levels_and_retrain.py patched level columns and retrained v1 bundles.
+#    It asserts len(cleaned)==len(uncleaned) and must NOT be run after the v2 exclusions.
 
-# 4. Honest cross-validation across all base models
-python experiments/honest_cv.py
-python experiments/extended_models.py
-python experiments/calibration_ensemble.py
+# 4. v2: exclusions, within-fold imputation, 15-learner CV, sensitivity analyses, bundles, SHAP cache
+python experiments/run_v3_pipeline.py        # FINAL: 546 cohort, MICE m=5, 15 learners, sensitivity, bundles, SHAP (~30 min)
+python experiments/clinical_metrics_v3.py     # risk tertiles, IPA, calibration slope, decision curves
+python experiments/survshap_parallel_v2.py 8 && python experiments/survshap_analysis.py
+python experiments/compose_manuscript_figures.py
+python experiments/figures_v2.py
+python experiments/flow_diagram_v2.py
 
 # 5. Regenerate manuscript figures
 python experiments/generate_paper_figures.py
@@ -148,7 +159,7 @@ If validating this model:
    - Hosted API (no setup): POST patient records to the deployed Render endpoint above.
    - Local re-fit: clone the repo, run `pip install -r requirements.txt`, load `models/rsf_bundle.pkl` directly, and call `bundle["model"].predict(X)` after applying `bundle["scaler"]` and `bundle["pca"]` to the 13 continuous numerics.
 3. Score w concordance-index, time-dependent AUC, and integrated Brier score @ 12/24/36/48/60 months. Reference numbers from the USF cohort (honest CV) are in `experiments/results.json` and `experiments/calibration_results.json`.
-4. Known limitations are.. single-center cohort, 22% event rate, median follow-up 9 months among censored patients. Calibration is reliable at 12–24 months and degrades at 60 months. C-index drops toward chance at 48–60 months.
+4. Known limitations: single-center cohort, 22.3% event rate, reverse-KM median follow-up 12 months, half of the events documented within 6 months of surgery (6-month landmark C-index 0.588, 95% CI 0.500-0.667). Calibration is reliable at 12–24 months; AUC confidence intervals include 0.5 from 48 months onward.
 
 ## Citing this work
 to be added....

@@ -1,0 +1,13 @@
+{
+  "baseline v2 (PCA3)": 0.5805636649449809,
+  "+ extended perioperative vars (PCA3)": 0.5848023804176959,
+  "+ extended + parsed construct features (PCA3)": 0.5863743543678419,
+  "+ extended + construct, free-text dummies removed (PCA3)": 0.5950482820570402,
+  "+ extended + construct, no text, raw continuous (no PCA)": 0.5898972602739726,
+  "discrete-time XGBoost (3-mo intervals), v2 features": 0.596788681787559,
+  "discrete-time XGBoost, extended+construct, no text, raw": 0.5847883449359982,
+  "RSF + within-fold SMOTE-style augmentation (x2 training rows)": 0.555327868852459,
+  "RSF + within-fold augmentation, events only oversampled x3": 0.5485066247473613,
+  "RSF + inner permutation-importance selection (top 50% features)": 0.5612508421289019,
+  "RSF + selection, extended+construct, no text, raw": 0.6161716820121267
+}

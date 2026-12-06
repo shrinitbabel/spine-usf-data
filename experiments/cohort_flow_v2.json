@@ -1,0 +1,10 @@
+{
+  "registry": 546,
+  "excluded_procedure_aborted": 1,
+  "excluded_no_asd_determination": 5,
+  "excluded_age_lt_18": 1,
+  "excluded_outside_2014_2022": 1,
+  "excluded_missing_time": 0,
+  "analytic_cohort": 538,
+  "events": 122
+}

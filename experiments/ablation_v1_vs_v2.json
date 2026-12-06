@@ -1,0 +1,58 @@
+[
+  {
+    "label": "A  v1: 546, with SVA, zero-fill (= first submission)",
+    "n": 546,
+    "pooled_c": 0.6016772652800533,
+    "fold_mean": 0.6136104605281063,
+    "fold_sd": 0.08036520166457078
+  },
+  {
+    "label": "B  538 cohort, with SVA, zero-fill",
+    "n": 538,
+    "pooled_c": 0.5868234897821694,
+    "fold_mean": 0.5906876374312835,
+    "fold_sd": 0.07215526778622326
+  },
+  {
+    "label": "C  546, SVA dropped, zero-fill",
+    "n": 546,
+    "pooled_c": 0.6016356113409791,
+    "fold_mean": 0.6084929648138995,
+    "fold_sd": 0.0913577491476199
+  },
+  {
+    "label": "D  546, with SVA, median + indicators",
+    "n": 546,
+    "pooled_c": 0.5825719918913665,
+    "fold_mean": 0.5865157461130635,
+    "fold_sd": 0.11140234947311725
+  },
+  {
+    "label": "E  538, SVA dropped, zero-fill",
+    "n": 538,
+    "pooled_c": 0.5870199865259376,
+    "fold_mean": 0.5909437058080171,
+    "fold_sd": 0.07235833474331385
+  },
+  {
+    "label": "F  538, with SVA, median + indicators",
+    "n": 538,
+    "pooled_c": 0.5796373231529306,
+    "fold_mean": 0.5772454242953253,
+    "fold_sd": 0.08929692048932572
+  },
+  {
+    "label": "G  546, SVA dropped, median + indicators",
+    "n": 546,
+    "pooled_c": 0.5875982338729833,
+    "fold_mean": 0.5939884182597348,
+    "fold_sd": 0.10894772741232109
+  },
+  {
+    "label": "H  v2: 538, SVA dropped, median + indicators (= v9)",
+    "n": 538,
+    "pooled_c": 0.5805636649449809,
+    "fold_mean": 0.5760597184769202,
+    "fold_sd": 0.08649480949306174
+  }
+]

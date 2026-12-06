@@ -1,0 +1,88 @@
+{
+  "baseline RSF (ext, no text, raw)": {
+    "pooled_c": 0.5964518302268134,
+    "seconds": 2,
+    "auc24_evaluable": 0.6232380952380953
+  },
+  "feature-engine winsorise + discretise -> RSF": {
+    "pooled_c": 0.583960251515832,
+    "seconds": 2,
+    "auc24_evaluable": 0.6037333333333333
+  },
+  "category_encoders WoE text -> RSF": {
+    "pooled_c": 0.5690264989894454,
+    "seconds": 2,
+    "auc24_evaluable": 0.6012952380952381
+  },
+  "category_encoders leave-one-out text -> RSF": {
+    "pooled_c": 0.5627386031888615,
+    "seconds": 3,
+    "auc24_evaluable": 0.5903238095238096
+  },
+  "autofeat non-linear synthesis (24-mo label) -> RSF": {
+    "pooled_c": 0.5954132045811812,
+    "seconds": 65,
+    "auc24_evaluable": 0.6229333333333333,
+    "n_new_features": 0
+  },
+  "OpenFE automated features (top 20) -> RSF": {
+    "pooled_c": 0.6028239389175837,
+    "seconds": 751,
+    "auc24_evaluable": 0.6313904761904762,
+    "n_new_features": 20
+  },
+  "golden features (top-10 pairwise diff/ratio, inner-selected) -> RSF": {
+    "pooled_c": 0.57778463956883,
+    "seconds": 3,
+    "auc24_evaluable": 0.5899428571428571
+  },
+  "BorutaShap selection (XGB, 24-mo label) -> RSF": {
+    "error": "AttributeError: `np.NaN` was removed in the NumPy 2.0 release. Use `np.nan` instead.",
+    "trace": "v_explore\\Lib\\site-packages\\BorutaShap.py\", line 469, in fit\n    self.update_importance_history()\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\BorutaShap.py\", line 530, in update_importance_history\n    padded_history_shadow  = np.full((self.ncols), np.NaN)\n                                                   ^^^^^^\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\numpy\\__init__.py\", line 791, in __getattr__\n    raise AttributeError(\nAttributeError: `np.NaN` was removed in the NumPy 2.0 release. Use `np.nan` instead.\n"
+  },
+  "sklearn-genetic-opt GA selection (XGB, 24-mo label) -> RSF": {
+    "pooled_c": 0.6106276667415226,
+    "seconds": 133,
+    "auc24_evaluable": 0.6404571428571428,
+    "mean_features_kept": 31.5
+  },
+  "Optuna TPE-tuned RSF (30 trials, inner 3-fold)": {
+    "pooled_c": 0.5958623399955086,
+    "seconds": 162,
+    "auc24_evaluable": 0.6232380952380953
+  },
+  "FLAML AutoML classifier @24 mo (60 s/fold)": {
+    "pooled_c": 0.5557068268582978,
+    "seconds": 601,
+    "auc24_evaluable": 0.5649904761904763,
+    "best_estimators": [
+      "rf",
+      "sgd",
+      "extra_tree",
+      "lgbm",
+      "xgboost"
+    ]
+  },
+  "TabNet classifier @24 mo": {
+    "pooled_c": 0.5226532674601392,
+    "seconds": 96,
+    "auc24_evaluable": 0.5338285714285714
+  },
+  "ADASYN + XGB classifier @24 mo": {
+    "pooled_c": 0.6138558275320009,
+    "seconds": 2,
+    "auc24_evaluable": 0.6330666666666667
+  },
+  "SDV GaussianCopula synthetic x1 appended -> RSF": {
+    "error": "ImportError: cannot import name 'SingleTableMetadata' from 'sdv.metadata' (C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\sdv\\metadata\\__init__.py)",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\experiments\\technique_sweep.py\", line 66, in run\n    oof[te] = fn(tr, te, extra)\n              ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\experiments\\technique_sweep.py\", line 235, in f\n    from sdv.metadata import SingleTableMetadata\nImportError: cannot import name 'SingleTableMetadata' from 'sdv.metadata' (C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\sdv\\metadata\\__init__.py)\n"
+  },
+  "SDV CTGAN synthetic x1 appended -> RSF": {
+    "error": "ImportError: cannot import name 'SingleTableMetadata' from 'sdv.metadata' (C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\sdv\\metadata\\__init__.py)",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\experiments\\technique_sweep.py\", line 66, in run\n    oof[te] = fn(tr, te, extra)\n              ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\experiments\\technique_sweep.py\", line 235, in f\n    from sdv.metadata import SingleTableMetadata\nImportError: cannot import name 'SingleTableMetadata' from 'sdv.metadata' (C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\sdv\\metadata\\__init__.py)\n"
+  },
+  "SDV TVAE synthetic x1 appended -> RSF": {
+    "error": "ImportError: cannot import name 'SingleTableMetadata' from 'sdv.metadata' (C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\sdv\\metadata\\__init__.py)",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\experiments\\technique_sweep.py\", line 66, in run\n    oof[te] = fn(tr, te, extra)\n              ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\experiments\\technique_sweep.py\", line 235, in f\n    from sdv.metadata import SingleTableMetadata\nImportError: cannot import name 'SingleTableMetadata' from 'sdv.metadata' (C:\\Users\\shrin\\Documents\\GitHub\\spine-usf-data\\.venv_explore\\Lib\\site-packages\\sdv\\metadata\\__init__.py)\n"
+  }
+}
